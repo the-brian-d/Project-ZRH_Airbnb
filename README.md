@@ -11,3 +11,9 @@ Run these commands from the repository root.
     pixi install --locked
     pixi run --locked setup
     pixi run --locked python -c "from zurich_airbnb.data import load_data; print(load_data().shape)"
+
+## Audit prices
+
+The audit parses advertised prices in CHF and flags blank, unreadable, zero or negative prices. It keeps one audit row for every listing.
+
+    pixi run --locked python -c "from zurich_airbnb.data import audit_prices, load_data; print(audit_prices(load_data()).price_status.value_counts())"
