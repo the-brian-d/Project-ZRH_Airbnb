@@ -1,0 +1,16 @@
+[workspace]
+name = "zurich-airbnb"
+channels = ["conda-forge"]
+platforms = ["win-64", "linux-64", "osx-arm64"]
+
+[dependencies]
+python = "3.12.*"
+pip = "*"
+
+[pypi-dependencies]
+setuptools = ">=68"
+wheel = "*"
+pandas = ">=2.2,<4"
+
+[tasks]
+setup = "python -m pip install --no-build-isolation --no-deps -e ."
