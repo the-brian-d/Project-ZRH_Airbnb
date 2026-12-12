@@ -11,6 +11,8 @@ pip = "*"
 setuptools = ">=68"
 wheel = "*"
 pandas = ">=2.2,<4"
+pyarrow = ">=19"
 
 [tasks]
 setup = "python -m pip install --no-build-isolation --no-deps -e ."
+prepare = { cmd = "python -m zurich_airbnb.prepare", depends-on = ["setup"] }

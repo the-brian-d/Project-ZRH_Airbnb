@@ -7,7 +7,7 @@ name = "zurich-airbnb"
 version = "0.1.0"
 description = "Load the Zürich Airbnb listing snapshot"
 requires-python = ">=3.12"
-dependencies = ["pandas>=2.2,<4"]
+dependencies = ["pandas>=2.2,<4", "pyarrow>=19"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
