@@ -23,3 +23,9 @@ The audit parses advertised prices in CHF and flags blank, unreadable, zero or n
 Keep listings with usable prices after checking that the audit matches the listing rows, the IDs are present and the listing IDs are unique. The cleaning log shows the listing and host counts before and after filtering.
 
     pixi run --locked python -c "from zurich_airbnb.data import audit_prices, load_data, prepare_listings; raw = load_data(); _, log = prepare_listings(raw, audit_prices(raw)); print(log)"
+
+## Check neighbourhood boundaries
+
+Download the neighbourhood GeoJSON from the same Inside Airbnb snapshot as the listings and save it as **data/neighbourhoods.geojson**. The check lists neighbourhood names that have no matching boundary. An empty list means every recorded name matched.
+
+    pixi run --locked python -c "from zurich_airbnb.data import load_data, unmatched_neighbourhoods; print(unmatched_neighbourhoods(load_data()))"

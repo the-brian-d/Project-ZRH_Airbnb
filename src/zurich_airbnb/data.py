@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -68,3 +69,14 @@ def prepare_listings(
         }
     ).set_index("stage")
     return prepared, log
+
+
+def unmatched_neighbourhoods(
+    listings: pd.DataFrame, path: Path | str = "data/neighbourhoods.geojson"
+) -> list[str]:
+    """Return the listing neighbourhoods missing from the boundary file."""
+    with Path(path).open(encoding="utf-8-sig") as source:
+        boundaries = json.load(source)
+    # Compare names only where the listing has a neighbourhood
+    names = {feature["properties"]["neighbourhood"] for feature in boundaries["features"]}
+    return sorted(set(listings["neighbourhood_cleansed"].dropna()) - names)
