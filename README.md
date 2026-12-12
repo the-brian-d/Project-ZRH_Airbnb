@@ -17,3 +17,9 @@ Run these commands from the repository root.
 The audit parses advertised prices in CHF and flags blank, unreadable, zero or negative prices. It keeps one audit row for every listing.
 
     pixi run --locked python -c "from zurich_airbnb.data import audit_prices, load_data; print(audit_prices(load_data()).price_status.value_counts())"
+
+## Clean the listings
+
+Keep listings with usable prices after checking that the audit matches the listing rows, the IDs are present and the listing IDs are unique. The cleaning log shows the listing and host counts before and after filtering.
+
+    pixi run --locked python -c "from zurich_airbnb.data import audit_prices, load_data, prepare_listings; raw = load_data(); _, log = prepare_listings(raw, audit_prices(raw)); print(log)"

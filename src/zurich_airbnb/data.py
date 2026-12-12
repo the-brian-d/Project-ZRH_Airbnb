@@ -40,3 +40,31 @@ def audit_prices(listings: pd.DataFrame) -> pd.DataFrame:
     status.loc[amount.lt(0)] = "negative"
     status.loc[raw.eq("")] = "blank"
     return pd.DataFrame({"price_chf": amount, "price_status": status})
+
+
+def prepare_listings(
+    listings: pd.DataFrame, prices: pd.DataFrame
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Keep usable prices and return counts before and after cleaning."""
+    # Check row alignment before attaching the parsed prices
+    if not prices.index.equals(listings.index):
+        raise ValueError("The price audit must be aligned with the listing rows.")
+    for column in ("id", "host_id"):
+        if listings[column].str.strip().fillna("").eq("").any():
+            raise ValueError(f"Blank {column} values need to be resolved.")
+    if listings["id"].duplicated().any():
+        raise ValueError("Duplicate listing IDs need to be resolved.")
+
+    usable = prices["price_status"].eq("usable")
+    prepared = listings.loc[usable].drop(columns="price").assign(
+        price_chf=prices.loc[usable, "price_chf"]
+    )
+    log = pd.DataFrame(
+        {
+            "stage": ["Raw snapshot", "Keep listings with a usable price"],
+            "listings": [len(listings), len(prepared)],
+            "hosts": [listings["host_id"].nunique(), prepared["host_id"].nunique()],
+            "rows_removed": [0, len(listings) - len(prepared)],
+        }
+    ).set_index("stage")
+    return prepared, log
